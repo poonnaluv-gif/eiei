@@ -5,9 +5,36 @@ const yesButton = document.getElementById("yesButton");
 const thinkButton = document.getElementById("thinkButton");
 
 let thinkClickCount = 0;
+let player;
+
+// โหลด YouTube API
+let tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+let firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+// สร้าง Player เมื่อ API โหลดเสร็จ
+window.onYouTubeIframeAPIReady = function() {
+  player = new YT.Player('youtube-player', {
+    height: '0',
+    width: '0',
+    videoId: 'pk4q4-U891E', // รหัสเพลงจากลิงก์ของคุณ
+    playerVars: {
+      'autoplay': 0,
+      'loop': 1,
+      'playlist': 'pk4q4-U891E'
+    }
+  });
+};
 
 gift.addEventListener("click", () => {
   gift.classList.add("open");
+  
+  // สั่งเล่นเพลงเมื่อกดเปิดกล่อง
+  if (player && typeof player.playVideo === 'function') {
+    player.playVideo();
+  }
+
   setTimeout(() => modal.classList.add("show"), 450);
 });
 
@@ -18,7 +45,6 @@ yesButton.addEventListener("click", () => {
     reply.textContent = "เย้! สุขสันต์วันคริสต์มาส รักบีมที่สุดเลยนะค้าบ 🎄❤️";
     thinkButton.style.display = "none";
 
-    // --- เอฟเฟกต์พลุอลังการ (Confetti Bomb) ---
     var duration = 3 * 1000;
     var animationEnd = Date.now() + duration;
     var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
@@ -27,31 +53,24 @@ yesButton.addEventListener("click", () => {
       return Math.random() * (max - min) + min;
     }
 
-    // ยิงพลุตับใหญ่ทันทีตรงกลาง
     confetti({
       particleCount: 150,
       spread: 120,
       origin: { y: 0.6 }
     });
 
-    // ยิงรัวๆ ต่อเนื่อง 3 วินาที ซ้าย ขวา กลาง
     var interval = setInterval(function() {
       var timeLeft = animationEnd - Date.now();
-
       if (timeLeft <= 0) {
         return clearInterval(interval);
       }
-
       var particleCount = 50 * (timeLeft / duration);
-      
-      // ยิงจากมุมซ้ายและขวาพุ่งเข้าหาตรงกลาง
       confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
       confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
     }, 250);
   }
 });
 
-// พอกดปุ่มขอคิดดูก่อน ปุ่มจะหด และปุ่มตกลงจะใหญ่ขึ้นเรื่อย ๆ
 thinkButton.addEventListener("click", () => {
   thinkClickCount++;
   
