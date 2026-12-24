@@ -11,19 +11,43 @@ gift.addEventListener("click", () => {
   setTimeout(() => modal.classList.add("show"), 450);
 });
 
-// พอกดปุ่มตกลง จะมียืนยัน + พลุฉลองแตกออกมา! 🎆
+// พอกดปุ่มตกลง จะมียืนยัน + พลุอลังการงานสร้าง! 🎆
 yesButton.addEventListener("click", () => {
   const confirmYes = confirm("แน่ใจแล้วนะว่าจะมาเป็นแฟนกันจริงๆ 💖");
   if (confirmYes) {
     reply.textContent = "เย้! สุขสันต์วันคริสต์มาส รักบีมที่สุดเลยนะค้าบ 🎄❤️";
     thinkButton.style.display = "none";
 
-    // เอฟเฟกต์พลุฉลอง (Confetti)
+    // --- เอฟเฟกต์พลุอลังการ (Confetti Bomb) ---
+    var duration = 3 * 1000;
+    var animationEnd = Date.now() + duration;
+    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
+
+    function randomInRange(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    // ยิงพลุตับใหญ่ทันทีตรงกลาง
     confetti({
       particleCount: 150,
-      spread: 100,
+      spread: 120,
       origin: { y: 0.6 }
     });
+
+    // ยิงรัวๆ ต่อเนื่อง 3 วินาที ซ้าย ขวา กลาง
+    var interval = setInterval(function() {
+      var timeLeft = animationEnd - Date.now();
+
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
+      }
+
+      var particleCount = 50 * (timeLeft / duration);
+      
+      // ยิงจากมุมซ้ายและขวาพุ่งเข้าหาตรงกลาง
+      confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+      confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+    }, 250);
   }
 });
 
