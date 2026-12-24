@@ -7,6 +7,72 @@
   <link rel="stylesheet" href="style.css" />
   <!-- ไลบรารีทำพลุฉลอง -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    /* พื้นที่หลักสำหรับจัดวางกล่องและวงโคจร (ขยายขนาดพื้นที่รองรับรูปใหญ่ขึ้น) */
+    .scene-box {
+      position: relative;
+      width: 420px;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto;
+    }
+
+    /* กล่องของขวัญอยู่นิ่ง ๆ ตรงกลาง */
+    .gift-center {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* วงโคจรหมุนรอบตัวเอง */
+    .orbit-ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      animation: spinOrbit 18s linear infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ปรับขนาดรูปให้ใหญ่ขึ้น (130px) และจัดกึ่งกลางด้วย margin ครึ่งหนึ่ง (-65px) */
+    .orbit-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px; 
+      height: 200px;
+      margin: -100px 0 0 -100px; 
+      pointer-events: auto;
+    }
+
+    /* ปรับระยะห่างวงโคจรให้ออกมาโอบล้อมกล่องพอดี (translate(160px)) */
+    .item-1 {
+      transform: rotate(0deg) translate(160px) rotate(0deg);
+    }
+    .item-2 {
+      transform: rotate(120deg) translate(160px) rotate(-120deg);
+    }
+    .item-3 {
+      transform: rotate(240deg) translate(160px) rotate(-240deg);
+    }
+
+    .orbit-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+  </style>
 </head>
 <body>
   <!-- หิมะตก -->
@@ -19,18 +85,38 @@
     <div class="snowflake">❆</div>
   </div>
 
-  <main class="scene">
+  <main class="scene" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 30px;">
     <h1>Merry Christmas 🎄<br>มีของขวัญให้บีมด้วยนะ 🎁</h1>
-    <p class="hint">แตะที่กล่องของขวัญเพื่อเปิดดูเลย!</p>
+    <p class="hint" style="margin-bottom: 5px;">แตะที่กล่องของขวัญเพื่อเปิดดูเลย!</p>
 
-    <!-- กล่องของขวัญและน้องแมว -->
-    <div class="gift-container">
-      <div class="cat-peek">🐱</div>
-      <button class="gift-button" id="gift" aria-label="เปิดกล่องของขวัญ">
-        <span class="bow">🎀</span>
-        <span class="gift-lid"></span>
-        <span class="gift-box"></span>
-      </button>
+    <!-- พื้นที่รวมกล่องและรูปหมุน -->
+    <div class="scene-box">
+      
+      <!-- วงโคจรที่กำลังหมุน -->
+      <div class="orbit-ring">
+        <div class="orbit-item item-1">
+          <img src="photo1.jpg" alt="รูปที่ 1" />
+        </div>
+        <div class="orbit-item item-2">
+          <img src="photo2.jpg" alt="รูปที่ 2" />
+        </div>
+        <div class="orbit-item item-3">
+          <img src="photo3.png" alt="รูปที่ 3" />
+        </div>
+      </div>
+
+      <!-- กล่องของขวัญอยู่ตรงกลาง -->
+      <div class="gift-center">
+        <div class="gift-container" style="position: relative;">
+          <div class="cat-peek">🐱🎅</div>
+          <button class="gift-button" id="gift" aria-label="เปิดกล่องของขวัญ">
+            <span class="bow">🎀</span>
+            <span class="gift-lid"></span>
+            <span class="gift-box"></span>
+          </button>
+        </div>
+      </div>
+
     </div>
   </main>
 
