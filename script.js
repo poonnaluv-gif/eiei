@@ -11,12 +11,19 @@ gift.addEventListener("click", () => {
   setTimeout(() => modal.classList.add("show"), 450);
 });
 
-// พอกดปุ่มตกลง จะมีหน้าต่างยืนยันอีกที
+// พอกดปุ่มตกลง จะมียืนยัน + พลุฉลองแตกออกมา! 🎆
 yesButton.addEventListener("click", () => {
   const confirmYes = confirm("แน่ใจแล้วนะว่าจะมาเป็นแฟนกันจริงๆ 💖");
   if (confirmYes) {
     reply.textContent = "เย้! สุขสันต์วันคริสต์มาส รักบีมที่สุดเลยนะค้าบ 🎄❤️";
     thinkButton.style.display = "none";
+
+    // เอฟเฟกต์พลุฉลอง (Confetti)
+    confetti({
+      particleCount: 150,
+      spread: 100,
+      origin: { y: 0.6 }
+    });
   }
 });
 
@@ -39,7 +46,7 @@ thinkButton.addEventListener("click", () => {
     reply.textContent = "ปุ่ม 'ตกลง' เริ่มใหญ่ขึ้นแล้วนะ เลือกปุ่มนั้นเถอะน้า 💗";
   } else {
     reply.textContent = "ปฏิเสธไม่ได้แล้วน้า กดตกลงเถอะนะคนดี! 🥰🎄";
-    thinkButton.style.display = "none"; // ซ่อนปุ่มขอคิดดูก่อนไปเลย (กดไม่ได้แล้ว)
+    thinkButton.style.display = "none";
   }
 });
 
