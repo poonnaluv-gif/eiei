@@ -1,0 +1,253 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: "Tahoma", sans-serif;
+  color: #2c4a3e;
+  background: radial-gradient(circle, #1b4d3e 0%, #0f2e23 100%);
+}
+
+/* เอฟเฟกต์หิมะตก */
+.snowflakes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  color: #ffffff;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 10%; animation-duration: 7s; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 30%; animation-duration: 9s; animation-delay: 2s; }
+.snowflake:nth-child(3) { left: 50%; animation-duration: 6s; animation-delay: 1s; }
+.snowflake:nth-child(4) { left: 70%; animation-duration: 8s; animation-delay: 3s; }
+.snowflake:nth-child(5) { left: 85%; animation-duration: 10s; animation-delay: 1.5s; }
+.snowflake:nth-child(6) { left: 95%; animation-duration: 7s; animation-delay: 4s; }
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+.scene {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 480px);
+  padding: 30px 20px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 8px;
+  color: #ffd700;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hint {
+  margin: 0 0 30px;
+  color: #d1e7dd;
+}
+
+/* ส่วนกล่องของขวัญและน้องแมว */
+.gift-container {
+  position: relative;
+  width: 190px;
+  height: 180px;
+  margin: 0 auto;
+}
+
+.cat-peek {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  font-size: 52px;
+  z-index: 1;
+  transition: transform 0.5s ease;
+}
+
+.gift-button.open ~ .cat-peek,
+.gift-container:hover .cat-peek {
+  transform: translateX(-50%) translateY(-25px);
+}
+
+.gift-button {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 190px;
+  height: 140px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  animation: bob 2s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 3;
+}
+
+/* กล่องสีชมพู */
+.gift-box {
+  position: absolute;
+  left: 15px;
+  bottom: 0;
+  width: 160px;
+  height: 95px;
+  border-radius: 8px 8px 14px 14px;
+  background: #ff75a0;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 67px;
+  width: 26px;
+  height: 100%;
+  background: #fff3b0;
+}
+
+.gift-lid {
+  position: absolute;
+  z-index: 2;
+  left: 5px;
+  bottom: 82px;
+  width: 180px;
+  height: 30px;
+  border-radius: 8px;
+  background: #ff5c93;
+  transition: transform 0.65s ease;
+}
+
+.gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 77px;
+  width: 26px;
+  height: 30px;
+  background: #fff3b0;
+}
+
+.bow {
+  position: absolute;
+  z-index: 3;
+  left: 72px;
+  bottom: 105px;
+  font-size: 42px;
+  line-height: 1;
+  transition: transform 0.65s ease;
+}
+
+.gift-button.open .gift-lid,
+.gift-button.open .bow {
+  transform: translate(18px, -38px) rotate(14deg);
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Modal จดหมาย */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 46, 35, 0.75);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.letter {
+  width: min(100%, 420px);
+  padding: 30px 24px;
+  border: 3px solid #ffb3c6;
+  border-radius: 24px;
+  background: #fffdf9;
+  color: #2c4a3e;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  text-align: center;
+  transform: translateY(20px) scale(0.95);
+  transition: 0.35s ease;
+}
+
+.modal.show .letter {
+  transform: translateY(0) scale(1);
+}
+
+.letter h2 {
+  margin: 0 0 14px;
+  color: #ff5c93;
+  font-size: 1.6rem;
+}
+
+.letter p {
+  margin: 10px 0;
+  line-height: 1.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.buttons button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.yes {
+  color: white;
+  background: #ff5c93;
+  box-shadow: 0 5px 12px rgba(255, 92, 147, 0.4);
+}
+
+.think {
+  color: #d63384;
+  background: #ffe3ed;
+}
+
+.reply {
+  min-height: 28px;
+  margin-top: 16px;
+  color: #ff5c93;
+  font-weight: bold;
+}
+
+.close {
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: #7f8c8d;
+  cursor: pointer;
+}
