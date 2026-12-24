@@ -3,36 +3,19 @@ const modal = document.getElementById("modal");
 const reply = document.getElementById("reply");
 const yesButton = document.getElementById("yesButton");
 const thinkButton = document.getElementById("thinkButton");
+const bgMusic = document.getElementById("bgMusic");
 
 let thinkClickCount = 0;
-let player;
-
-// โหลด YouTube API
-let tag = document.createElement('script');
-tag.src = "https://www.youtube.com/iframe_api";
-let firstScriptTag = document.getElementsByTagName('script')[0];
-firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-// สร้าง Player เมื่อ API โหลดเสร็จ
-window.onYouTubeIframeAPIReady = function() {
-  player = new YT.Player('youtube-player', {
-    height: '0',
-    width: '0',
-    videoId: 'pk4q4-U891E', // รหัสเพลงจากลิงก์ของคุณ
-    playerVars: {
-      'autoplay': 0,
-      'loop': 1,
-      'playlist': 'pk4q4-U891E'
-    }
-  });
-};
 
 gift.addEventListener("click", () => {
   gift.classList.add("open");
   
-  // สั่งเล่นเพลงเมื่อกดเปิดกล่อง
-  if (player && typeof player.playVideo === 'function') {
-    player.playVideo();
+  // เล่นเพลง MP3 ทันทีเมื่อคลิกเปิดกล่อง
+  if (bgMusic) {
+    bgMusic.volume = 0.5;
+    bgMusic.play().catch(error => {
+      console.log("Autoplay blocked:", error);
+    });
   }
 
   setTimeout(() => modal.classList.add("show"), 450);
@@ -71,6 +54,7 @@ yesButton.addEventListener("click", () => {
   }
 });
 
+// พอกดปุ่มขอคิดดูก่อน ปุ่มจะหด และปุ่มตกลงจะใหญ่ขึ้นเรื่อย ๆ
 thinkButton.addEventListener("click", () => {
   thinkClickCount++;
   
